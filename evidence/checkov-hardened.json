@@ -4,7 +4,7 @@
   "target": "hardened",
   "scanned_at_utc": "2026-11-30T09:49:56.083482+00:00",
   "command": [
-    "C:\\Users\\yamin\\Documents\\Codex\\2026-11-30\\final-deliverables-github-repository-terraform-configuration\\work\\checkov-venv\\Scripts\\python.exe",
+    "python",
     "-c",
     "from checkov.main import Checkov; import sys; raise SystemExit(Checkov().run())",
     "-d",
