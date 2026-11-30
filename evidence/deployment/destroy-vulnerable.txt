@@ -1,0 +1,442 @@
+$ C:\Users\yamin\Documents\Codex\2026-11-30\final-deliverables-github-repository-terraform-configuration\work\terraform-1.9.8\terraform.exe -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable destroy -no-color -input=false -auto-approve -var=aws_region=ap-southeast-2
+
+data.aws_caller_identity.current: Reading...
+aws_iam_role.app: Refreshing state... [id=insecure-hardening-lab-admin-like]
+aws_vpc.lab: Refreshing state... [id=vpc-0c3178f979519a45e]
+data.aws_caller_identity.current: Read complete after 0s [id=3407********]
+aws_s3_bucket.data: Refreshing state... [id=insecure-hardening-lab-3407********]
+aws_iam_role_policy.app: Refreshing state... [id=insecure-hardening-lab-admin-like:insecure-hardening-lab-wildcard]
+aws_subnet.app: Refreshing state... [id=subnet-0e7505d459eaa3a84]
+aws_subnet.data: Refreshing state... [id=subnet-0284b100045f795ba]
+aws_subnet.web: Refreshing state... [id=subnet-0b7a2b878d768b565]
+aws_security_group.web: Refreshing state... [id=sg-0ece3b82ca2756716]
+aws_security_group.data: Refreshing state... [id=sg-0437c80281efc44ca]
+aws_security_group.app: Refreshing state... [id=sg-0701dccc747c9685c]
+aws_s3_bucket_public_access_block.data: Refreshing state... [id=insecure-hardening-lab-3407********]
+aws_s3_bucket_policy.public: Refreshing state... [id=insecure-hardening-lab-3407********]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::3407********:role/insecure-hardening-lab-admin-like" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "*"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-30T09:52:49Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "insecure-hardening-lab-admin-like" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "insecure-hardening-lab-admin-like" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAU6U2VVO5U7HOFNNJE" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "insecure-hardening-lab-wildcard" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "*"
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.app will be destroyed
+  - resource "aws_iam_role_policy" "app" {
+      - id          = "insecure-hardening-lab-admin-like:insecure-hardening-lab-wildcard" -> null
+      - name        = "insecure-hardening-lab-wildcard" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "*"
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "insecure-hardening-lab-admin-like" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.data will be destroyed
+  - resource "aws_s3_bucket" "data" {
+      - arn                         = "arn:aws:s3:::insecure-hardening-lab-3407********" -> null
+      - bucket                      = "insecure-hardening-lab-3407********" -> null
+      - bucket_domain_name          = "insecure-hardening-lab-3407********.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "insecure-hardening-lab-3407********.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "insecure-hardening-lab-3407********" -> null
+      - object_lock_enabled         = false -> null
+      - policy                      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:GetObject"
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "arn:aws:s3:::insecure-hardening-lab-3407********/*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "e115d66120225723161c7d63a0d62b4b220714c9e28ebb87bac18bde1dc99e27" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_policy.public will be destroyed
+  - resource "aws_s3_bucket_policy" "public" {
+      - bucket = "insecure-hardening-lab-3407********" -> null
+      - id     = "insecure-hardening-lab-3407********" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:GetObject"
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "arn:aws:s3:::insecure-hardening-lab-3407********/*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+    }
+
+  # aws_s3_bucket_public_access_block.data will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "data" {
+      - block_public_acls       = false -> null
+      - block_public_policy     = false -> null
+      - bucket                  = "insecure-hardening-lab-3407********" -> null
+      - id                      = "insecure-hardening-lab-3407********" -> null
+      - ignore_public_acls      = false -> null
+      - restrict_public_buckets = false -> null
+    }
+
+  # aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:3407********:security-group/sg-0701dccc747c9685c" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0701dccc747c9685c" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "INTENTIONALLY OPEN: every protocol and port from the internet"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - name                   = "insecure-hardening-lab-app-open" -> null
+      - owner_id               = "3407********" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {} -> null
+      - vpc_id                 = "vpc-0c3178f979519a45e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.data will be destroyed
+  - resource "aws_security_group" "data" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:3407********:security-group/sg-0437c80281efc44ca" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0437c80281efc44ca" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "INTENTIONALLY OPEN: every protocol and port from the internet"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - name                   = "insecure-hardening-lab-data-open" -> null
+      - owner_id               = "3407********" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {} -> null
+      - vpc_id                 = "vpc-0c3178f979519a45e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.web will be destroyed
+  - resource "aws_security_group" "web" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:3407********:security-group/sg-0ece3b82ca2756716" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0ece3b82ca2756716" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "INTENTIONALLY OPEN: every protocol and port from the internet"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - name                   = "insecure-hardening-lab-web-open" -> null
+      - owner_id               = "3407********" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {} -> null
+      - vpc_id                 = "vpc-0c3178f979519a45e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.app will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:3407********:subnet/subnet-0e7505d459eaa3a84" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.40.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0e7505d459eaa3a84" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "3407********" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "insecure-hardening-lab-app"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "insecure-hardening-lab-app"
+        } -> null
+      - vpc_id                                         = "vpc-0c3178f979519a45e" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.data will be destroyed
+  - resource "aws_subnet" "data" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:3407********:subnet/subnet-0284b100045f795ba" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.40.3.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0284b100045f795ba" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "3407********" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "insecure-hardening-lab-data"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "insecure-hardening-lab-data"
+        } -> null
+      - vpc_id                                         = "vpc-0c3178f979519a45e" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.web will be destroyed
+  - resource "aws_subnet" "web" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:3407********:subnet/subnet-0b7a2b878d768b565" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.40.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0b7a2b878d768b565" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "3407********" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "insecure-hardening-lab-web"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "insecure-hardening-lab-web"
+        } -> null
+      - vpc_id                                         = "vpc-0c3178f979519a45e" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.lab will be destroyed
+  - resource "aws_vpc" "lab" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:3407********:vpc/vpc-0c3178f979519a45e" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.40.0.0/16" -> null
+      - default_network_acl_id               = "acl-0791c71619e1a2d6c" -> null
+      - default_route_table_id               = "rtb-0694392bb8391c24a" -> null
+      - default_security_group_id            = "sg-06dd0df008a8cc4a1" -> null
+      - dhcp_options_id                      = "dopt-0aa89c8488e599ba1" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0c3178f979519a45e" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0694392bb8391c24a" -> null
+      - owner_id                             = "3407********" -> null
+      - tags                                 = {
+          - "Name" = "insecure-hardening-lab"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "insecure-hardening-lab"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 12 to destroy.
+
+Changes to Outputs:
+  - warning = "Intentionally vulnerable training configuration. Never deploy to a real account." -> null
+aws_security_group.app: Destroying... [id=sg-0701dccc747c9685c]
+aws_subnet.data: Destroying... [id=subnet-0284b100045f795ba]
+aws_subnet.web: Destroying... [id=subnet-0b7a2b878d768b565]
+aws_iam_role_policy.app: Destroying... [id=insecure-hardening-lab-admin-like:insecure-hardening-lab-wildcard]
+aws_s3_bucket_policy.public: Destroying... [id=insecure-hardening-lab-3407********]
+aws_security_group.data: Destroying... [id=sg-0437c80281efc44ca]
+aws_subnet.app: Destroying... [id=subnet-0e7505d459eaa3a84]
+aws_security_group.web: Destroying... [id=sg-0ece3b82ca2756716]
+aws_iam_role_policy.app: Destruction complete after 1s
+aws_iam_role.app: Destroying... [id=insecure-hardening-lab-admin-like]
+aws_s3_bucket_policy.public: Destruction complete after 1s
+aws_s3_bucket_public_access_block.data: Destroying... [id=insecure-hardening-lab-3407********]
+aws_s3_bucket_public_access_block.data: Destruction complete after 1s
+aws_s3_bucket.data: Destroying... [id=insecure-hardening-lab-3407********]
+aws_iam_role.app: Destruction complete after 1s
+aws_subnet.app: Destruction complete after 2s
+aws_subnet.data: Destruction complete after 2s
+aws_subnet.web: Destruction complete after 2s
+aws_s3_bucket.data: Destruction complete after 0s
+aws_security_group.data: Destruction complete after 3s
+aws_security_group.web: Destruction complete after 3s
+aws_security_group.app: Destruction complete after 3s
+aws_vpc.lab: Destroying... [id=vpc-0c3178f979519a45e]
+aws_vpc.lab: Destruction complete after 1s
+
+Destroy complete! Resources: 12 destroyed.

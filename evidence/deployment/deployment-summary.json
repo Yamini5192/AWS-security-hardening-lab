@@ -1,0 +1,106 @@
+{
+  "account": "3407********",
+  "budget": {
+    "actual_alert_thresholds_percent": [
+      50,
+      80,
+      100
+    ],
+    "amount": "5.00",
+    "budget_is_spending_cap": false,
+    "currency": "USD",
+    "name": "AWS-Security-Lab-Budget",
+    "period": "MONTHLY",
+    "provided_email_matches_subscriber": true
+  },
+  "completed_at_utc": "2026-11-30T09:57:29Z",
+  "failure": null,
+  "phases": [
+    {
+      "apply": "success",
+      "destroy": {
+        "account": "3407********",
+        "checked_at_utc": "2026-11-30T15:23:49.919503+05:30",
+        "checks": {
+          "remaining_cloudtrail": false,
+          "remaining_expected_buckets": [],
+          "remaining_expected_iam_roles": [],
+          "remaining_lab_vpcs": []
+        },
+        "passed": true,
+        "phase": "vulnerable-destroyed",
+        "region": "ap-southeast-2"
+      },
+      "root": "vulnerable",
+      "verification": {
+        "all_three_security_groups_allow_all_protocols_from_internet": true,
+        "bucket_name_redacted": "insecure-hardening-lab-3407********",
+        "iam_role_allows_wildcard_actions_and_resources": true,
+        "iam_role_trusts_any_aws_principal": true,
+        "open_security_groups": [
+          "insecure-hardening-lab-app-open",
+          "insecure-hardening-lab-data-open",
+          "insecure-hardening-lab-web-open"
+        ],
+        "public_bucket_contains_zero_objects": true,
+        "s3_policy_is_public": true,
+        "s3_public_access_block_all_false": true
+      }
+    },
+    {
+      "apply": "success",
+      "root": "hardened",
+      "verification": {
+        "app_role_least_privilege_actions": [
+          "s3:GetObject",
+          "s3:ListBucket"
+        ],
+        "app_role_policy_has_no_wildcard_action_or_resource": true,
+        "app_role_trust_services": [
+          "ec2.amazonaws.com"
+        ],
+        "buckets": {
+          "audit": {
+            "all_public_access_block_flags_true": true,
+            "default_encryption": "aws:kms",
+            "name": "secure-hardening-lab-audit-3407********-ap-southeast-2",
+            "policy_is_public": false,
+            "versioning": "Enabled"
+          },
+          "data": {
+            "all_public_access_block_flags_true": true,
+            "default_encryption": "aws:kms",
+            "name": "secure-hardening-lab-3407********-ap-southeast-2",
+            "policy_is_public": false,
+            "versioning": "Enabled"
+          }
+        },
+        "cloudtrail_is_logging": true,
+        "cloudtrail_log_file_validation": true,
+        "cloudtrail_multi_region": true,
+        "no_security_group_ingress_from_all_ipv4": true,
+        "public_ipv4_cidrs": []
+      },
+      "destroy": {
+        "account": "3407********",
+        "checked_at_utc": "2026-11-30T15:27:29.858742+05:30",
+        "checks": {
+          "remaining_cloudtrail": false,
+          "remaining_expected_buckets": [],
+          "remaining_expected_iam_roles": [],
+          "remaining_lab_vpcs": []
+        },
+        "passed": true,
+        "phase": "hardened-destroyed",
+        "region": "ap-southeast-2"
+      }
+    }
+  ],
+  "region": "ap-southeast-2",
+  "status": "completed_and_destroyed",
+  "terraform": {
+    "hardened_planned_additions": 29,
+    "version": "Terraform v1.9.8\non windows_amd64\n+ provider registry.terraform.io/hashicorp/aws v5.100.0\n\nYour version of Terraform is out of date! The latest version\nis 1.17.2. You can update by downloading from https://www.terraform.io/downloads.html",
+    "vulnerable_planned_additions": 12
+  }
+}

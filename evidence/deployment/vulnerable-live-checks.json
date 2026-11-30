@@ -1,0 +1,21 @@
+{
+  "account": "3407********",
+  "captured_at_utc": "2026-11-30T09:53:27.821199+00:00",
+  "checks": {
+    "all_three_security_groups_allow_all_protocols_from_internet": true,
+    "bucket_name_redacted": "insecure-hardening-lab-3407********",
+    "iam_role_allows_wildcard_actions_and_resources": true,
+    "iam_role_trusts_any_aws_principal": true,
+    "open_security_groups": [
+      "insecure-hardening-lab-app-open",
+      "insecure-hardening-lab-data-open",
+      "insecure-hardening-lab-web-open"
+    ],
+    "public_bucket_contains_zero_objects": true,
+    "s3_policy_is_public": true,
+    "s3_public_access_block_all_false": true
+  },
+  "phase": "vulnerable",
+  "region": "ap-southeast-2",
+  "resource_scope": "Empty bucket and unattached security groups; no application hosts or data were created."
+}

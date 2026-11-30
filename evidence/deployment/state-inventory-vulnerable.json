@@ -1,0 +1,67 @@
+[
+  {
+    "address": "data.aws_caller_identity.current",
+    "mode": "data",
+    "type": "aws_caller_identity"
+  },
+  {
+    "address": "aws_iam_role.app",
+    "mode": "managed",
+    "type": "aws_iam_role"
+  },
+  {
+    "address": "aws_iam_role_policy.app",
+    "mode": "managed",
+    "type": "aws_iam_role_policy"
+  },
+  {
+    "address": "aws_s3_bucket.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket"
+  },
+  {
+    "address": "aws_s3_bucket_policy.public",
+    "mode": "managed",
+    "type": "aws_s3_bucket_policy"
+  },
+  {
+    "address": "aws_s3_bucket_public_access_block.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket_public_access_block"
+  },
+  {
+    "address": "aws_security_group.app",
+    "mode": "managed",
+    "type": "aws_security_group"
+  },
+  {
+    "address": "aws_security_group.data",
+    "mode": "managed",
+    "type": "aws_security_group"
+  },
+  {
+    "address": "aws_security_group.web",
+    "mode": "managed",
+    "type": "aws_security_group"
+  },
+  {
+    "address": "aws_subnet.app",
+    "mode": "managed",
+    "type": "aws_subnet"
+  },
+  {
+    "address": "aws_subnet.data",
+    "mode": "managed",
+    "type": "aws_subnet"
+  },
+  {
+    "address": "aws_subnet.web",
+    "mode": "managed",
+    "type": "aws_subnet"
+  },
+  {
+    "address": "aws_vpc.lab",
+    "mode": "managed",
+    "type": "aws_vpc"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "account": "3407********",
+  "checked_at_utc": "2026-11-30T09:57:29.858742+00:00",
+  "checks": {
+    "remaining_cloudtrail": false,
+    "remaining_expected_buckets": [],
+    "remaining_expected_iam_roles": [],
+    "remaining_lab_vpcs": []
+  },
+  "passed": true,
+  "phase": "hardened-destroyed",
+  "region": "ap-southeast-2"
+}

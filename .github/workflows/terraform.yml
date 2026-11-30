@@ -1,0 +1,45 @@
+name: Terraform static validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [vulnerable, hardened]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Format check
+        run: terraform -chdir=${{ matrix.root }} fmt -check -recursive
+      - name: Initialize without backend
+        run: terraform -chdir=${{ matrix.root }} init -backend=false -input=false
+      - name: Validate
+        run: terraform -chdir=${{ matrix.root }} validate -no-color
+      - name: Set up Python for Checkov
+        if: matrix.root == 'hardened'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Checkov
+        run: python -m pip install --disable-pip-version-check -r scripts/requirements-checkov.txt
+        if: matrix.root == 'hardened'
+      - name: Scan both roots and enforce expected results
+        if: matrix.root == 'hardened'
+        run: python scripts/checkov_report.py
+      - name: Upload Checkov scan evidence
+        if: always() && matrix.root == 'hardened'
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkov-scan-evidence
+          path: evidence/checkov-*.json
+          if-no-files-found: error

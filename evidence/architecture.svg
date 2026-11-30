@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+  <title id="title">Hardened three-tier AWS lab architecture</title>
+  <desc id="desc">A private VPC with web, application, and data subnets. Traffic is restricted from web to app to data. A least-privilege IAM role accesses a private S3 bucket, and CloudTrail writes to a separate private audit bucket.</desc>
+  <rect width="1100" height="510" rx="20" fill="#f5f7fb"/>
+  <text x="40" y="48" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">AWS Security Hardening Lab</text>
+  <text x="40" y="76" font-family="Arial,sans-serif" font-size="15" fill="#52627a">Hardened design • logical configuration only • no compute instances deployed</text>
+  <rect x="35" y="105" width="1030" height="345" rx="16" fill="#e9f2ff" stroke="#3973ac" stroke-width="2"/>
+  <text x="55" y="135" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#225b91">VPC 10.50.0.0/16</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="55" y="165" width="275" height="220" rx="12" fill="#fff" stroke="#70a8d8" stroke-width="2"/>
+    <text x="78" y="198" font-size="19" font-weight="700" fill="#173e66">Web tier</text>
+    <text x="78" y="226" font-size="14" fill="#44546a">Subnet 10.50.1.0/24</text>
+    <text x="78" y="258" font-size="14" fill="#44546a">Ingress: TCP 80/443</text>
+    <text x="78" y="282" font-size="14" fill="#44546a">Trusted source CIDR only</text>
+    <text x="78" y="314" font-size="14" fill="#44546a">Egress: app SG :8080</text>
+    <rect x="410" y="165" width="275" height="220" rx="12" fill="#fff" stroke="#70a8d8" stroke-width="2"/>
+    <text x="433" y="198" font-size="19" font-weight="700" fill="#173e66">Application tier</text>
+    <text x="433" y="226" font-size="14" fill="#44546a">Subnet 10.50.2.0/24</text>
+    <text x="433" y="258" font-size="14" fill="#44546a">Ingress: web SG :8080</text>
+    <text x="433" y="282" font-size="14" fill="#44546a">IAM: scoped S3 read</text>
+    <text x="433" y="314" font-size="14" fill="#44546a">Egress: data SG :5432</text>
+    <rect x="765" y="165" width="275" height="220" rx="12" fill="#fff" stroke="#70a8d8" stroke-width="2"/>
+    <text x="788" y="198" font-size="19" font-weight="700" fill="#173e66">Data tier</text>
+    <text x="788" y="226" font-size="14" fill="#44546a">Subnet 10.50.3.0/24</text>
+    <text x="788" y="258" font-size="14" fill="#44546a">Ingress: app SG :5432</text>
+    <text x="788" y="282" font-size="14" fill="#44546a">No public route modeled</text>
+    <text x="788" y="314" font-size="14" fill="#44546a">S3: private, encrypted</text>
+  </g>
+  <path d="M340 270 H395" fill="none" stroke="#16805d" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M695 270 H750" fill="none" stroke="#16805d" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="80" y="415" width="360" height="50" rx="9" fill="#e4f6ee" stroke="#16805d"/>
+  <text x="100" y="446" font-family="Arial,sans-serif" font-size="15" fill="#155b44">Private S3 • public access blocked • TLS required</text>
+  <rect x="660" y="415" width="360" height="50" rx="9" fill="#fff3d6" stroke="#bd8a20"/>
+  <text x="682" y="446" font-family="Arial,sans-serif" font-size="15" fill="#765512">CloudTrail → private encrypted audit bucket</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#16805d"/></marker></defs>
+</svg>

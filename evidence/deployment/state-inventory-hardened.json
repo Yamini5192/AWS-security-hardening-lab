@@ -1,0 +1,152 @@
+[
+  {
+    "address": "data.aws_caller_identity.current",
+    "mode": "data",
+    "type": "aws_caller_identity"
+  },
+  {
+    "address": "aws_cloudtrail.audit",
+    "mode": "managed",
+    "type": "aws_cloudtrail"
+  },
+  {
+    "address": "aws_default_security_group.lab",
+    "mode": "managed",
+    "type": "aws_default_security_group"
+  },
+  {
+    "address": "aws_iam_role.app",
+    "mode": "managed",
+    "type": "aws_iam_role"
+  },
+  {
+    "address": "aws_iam_role_policy.app",
+    "mode": "managed",
+    "type": "aws_iam_role_policy"
+  },
+  {
+    "address": "aws_s3_bucket.audit",
+    "mode": "managed",
+    "type": "aws_s3_bucket"
+  },
+  {
+    "address": "aws_s3_bucket.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket"
+  },
+  {
+    "address": "aws_s3_bucket_ownership_controls.audit",
+    "mode": "managed",
+    "type": "aws_s3_bucket_ownership_controls"
+  },
+  {
+    "address": "aws_s3_bucket_ownership_controls.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket_ownership_controls"
+  },
+  {
+    "address": "aws_s3_bucket_policy.audit",
+    "mode": "managed",
+    "type": "aws_s3_bucket_policy"
+  },
+  {
+    "address": "aws_s3_bucket_policy.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket_policy"
+  },
+  {
+    "address": "aws_s3_bucket_public_access_block.audit",
+    "mode": "managed",
+    "type": "aws_s3_bucket_public_access_block"
+  },
+  {
+    "address": "aws_s3_bucket_public_access_block.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket_public_access_block"
+  },
+  {
+    "address": "aws_s3_bucket_server_side_encryption_configuration.audit",
+    "mode": "managed",
+    "type": "aws_s3_bucket_server_side_encryption_configuration"
+  },
+  {
+    "address": "aws_s3_bucket_server_side_encryption_configuration.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket_server_side_encryption_configuration"
+  },
+  {
+    "address": "aws_s3_bucket_versioning.audit",
+    "mode": "managed",
+    "type": "aws_s3_bucket_versioning"
+  },
+  {
+    "address": "aws_s3_bucket_versioning.data",
+    "mode": "managed",
+    "type": "aws_s3_bucket_versioning"
+  },
+  {
+    "address": "aws_security_group.app",
+    "mode": "managed",
+    "type": "aws_security_group"
+  },
+  {
+    "address": "aws_security_group.data",
+    "mode": "managed",
+    "type": "aws_security_group"
+  },
+  {
+    "address": "aws_security_group.web",
+    "mode": "managed",
+    "type": "aws_security_group"
+  },
+  {
+    "address": "aws_subnet.app",
+    "mode": "managed",
+    "type": "aws_subnet"
+  },
+  {
+    "address": "aws_subnet.data",
+    "mode": "managed",
+    "type": "aws_subnet"
+  },
+  {
+    "address": "aws_subnet.web",
+    "mode": "managed",
+    "type": "aws_subnet"
+  },
+  {
+    "address": "aws_vpc.lab",
+    "mode": "managed",
+    "type": "aws_vpc"
+  },
+  {
+    "address": "aws_vpc_security_group_egress_rule.app_to_data",
+    "mode": "managed",
+    "type": "aws_vpc_security_group_egress_rule"
+  },
+  {
+    "address": "aws_vpc_security_group_egress_rule.web_to_app",
+    "mode": "managed",
+    "type": "aws_vpc_security_group_egress_rule"
+  },
+  {
+    "address": "aws_vpc_security_group_ingress_rule.app_from_web",
+    "mode": "managed",
+    "type": "aws_vpc_security_group_ingress_rule"
+  },
+  {
+    "address": "aws_vpc_security_group_ingress_rule.data_from_app",
+    "mode": "managed",
+    "type": "aws_vpc_security_group_ingress_rule"
+  },
+  {
+    "address": "aws_vpc_security_group_ingress_rule.web_http",
+    "mode": "managed",
+    "type": "aws_vpc_security_group_ingress_rule"
+  },
+  {
+    "address": "aws_vpc_security_group_ingress_rule.web_https",
+    "mode": "managed",
+    "type": "aws_vpc_security_group_ingress_rule"
+  }
+]
