@@ -1,6 +1,6 @@
 # AWS Security Hardening Lab
 
-A portfolio-ready Terraform lab showing how to identify and remediate common IAM, network, S3, and audit-logging weaknesses in a three-tier AWS design.
+A Terraform lab showing how to identify and remediate common IAM, network, S3, and audit-logging weaknesses in a three-tier AWS design.
 
 > **Cost and safety:** `vulnerable/` intentionally creates insecure resources and was used only for a short, monitored lab run in a disposable account. Both roots were destroyed and checked for remaining lab resources. Terraform `plan`/`apply` can create billable resources, and AWS pricing varies. The existing $5 monthly AWS budget sends alerts at 50%, 80%, and 100%; it is not a spending cap, and billing data can be delayed. This project does not promise a zero-cost cloud deployment.
 
