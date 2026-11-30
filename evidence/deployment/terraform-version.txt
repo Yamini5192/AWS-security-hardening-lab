@@ -1,4 +1,4 @@
-$ terraform -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable version
+$ terraform -chdir=<PROJECT_ROOT>\vulnerable version
 
 Terraform v1.9.8
 on windows_amd64
