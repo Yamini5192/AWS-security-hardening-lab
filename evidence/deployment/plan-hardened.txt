@@ -1,4 +1,4 @@
-$ C:\Users\yamin\Documents\Codex\2026-11-30\final-deliverables-github-repository-terraform-configuration\work\terraform-1.9.8\terraform.exe -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\hardened plan -no-color -input=false -var=aws_region=ap-southeast-2 -out=C:\Users\yamin\Documents\aws-security-hardening-lab\hardened\lab.tfplan
+$ terraform -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\hardened plan -no-color -input=false -var=aws_region=ap-southeast-2 -out=C:\Users\yamin\Documents\aws-security-hardening-lab\hardened\lab.tfplan
 
 data.aws_caller_identity.current: Reading...
 data.aws_caller_identity.current: Read complete after 0s [id=3407********]
