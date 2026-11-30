@@ -1,4 +1,4 @@
-$ C:\Users\yamin\Documents\Codex\2026-11-30\final-deliverables-github-repository-terraform-configuration\work\terraform-1.9.8\terraform.exe -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable init -backend=false -input=false
+$ terraform -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable init -backend=false -input=false
 
 [0m[1mInitializing provider plugins...[0m
 - Reusing previous version of hashicorp/aws from the dependency lock file
