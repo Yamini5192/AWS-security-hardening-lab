@@ -1,4 +1,4 @@
-$ terraform -chdir=C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable plan -no-color -input=false -var=aws_region=ap-southeast-2 -out=C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable\lab.tfplan
+$ terraform -chdir=<PROJECT_ROOT>\vulnerable plan -no-color -input=false -var=aws_region=ap-southeast-2 -out=<PROJECT_ROOT>\vulnerable\lab.tfplan
 
 data.aws_caller_identity.current: Reading...
 data.aws_caller_identity.current: Read complete after 1s [id=3407********]
@@ -354,7 +354,7 @@ Changes to Outputs:
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 Saved the plan to:
-C:\Users\yamin\Documents\aws-security-hardening-lab\vulnerable\lab.tfplan
+<PROJECT_ROOT>\vulnerable\lab.tfplan
 
 To perform exactly these actions, run the following command to apply:
     terraform apply "C:\\Users\\yamin\\Documents\\aws-security-hardening-lab\\vulnerable\\lab.tfplan"
